@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Malla ICI (Interactiva)</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .fallback {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #fff;
+      background: #111;
+      text-align: center;
+    }
+    .fallback a {
+      color: #7dd3fc;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    id="malla"
+    src="https://mallas.labcomp.cl/personalizar/?m=ICI"
+    title="Malla interactiva ICI"
+    loading="eager"
+    referrerpolicy="no-referrer-when-downgrade"
+    allow="clipboard-read; clipboard-write; fullscreen"
+  ></iframe>
+
+  <div class="fallback" id="fallback">
+    <div>
+      <h1 style="margin:0 0 12px;">No se pudo cargar embebido</h1>
+      <p style="margin:0 0 10px;">
+        Si el sitio bloquea iframes en tu navegador, ábrelo directo aquí:
+      </p>
+      <p style="margin:0;">
+        <a href="https://mallas.labcomp.cl/personalizar/?m=ICI" target="_blank" rel="noopener">
+          https://mallas.labcomp.cl/personalizar/?m=ICI
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Si el iframe no carga (por bloqueo X-Frame-Options / CSP), mostramos fallback.
+    const iframe = document.getElementById("malla");
+    const fallback = document.getElementById("fallback");
+
+    let loaded = false;
+    iframe.addEventListener("load", () => { loaded = true; });
+
+    setTimeout(() => {
+      // Si no cargó en ~3.5s, muestra fallback (no rompe nada).
+      if (!loaded) fallback.style.display = "grid";
+    }, 3500);
+
+    iframe.addEventListener("error", () => {
+      fallback.style.display = "grid";
+    });
+  </script>
+</body>
+</html>
